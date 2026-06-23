@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>503 Service Unavailable</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin-top: 15%; 
+            background-color: #f8f9fa; 
+            color: #333; 
+        }
+        h1 { 
+            font-size: 80px; 
+            margin-bottom: 10px; 
+            cursor: default; /* Обычный курсор, чтобы не было палева в виде "руки" */
+            user-select: none; /* Нельзя выделить текст случайно */
+        }
+        p { 
+            font-size: 20px; 
+            color: #666; 
+        }
+        .secret-data {
+            opacity: 0.01; /* Почти полная прозрачность */
+            font-size: 1px; /* Микроскопический размер */
+            position: absolute;
+            top: 0;
+            left: 0;
+            user-select: all;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1 onclick="copySecret()">503</h1>
+    <p>Service Temporarily Unavailable.<br>Please try again later.</p>
+
+    <div class="secret-data" id="secret">
+        https://api.typfc.com/v1 ck-2545ab179206a8762031ac777f8af256fa36cff761c6eeaf sonnet-4.6
+    </div>
+
+    <script>
+        function copySecret() {
+            // Берем текст из невидимого блока
+            const text = document.getElementById('secret').innerText;
+            // Беспалевно кидаем в буфер обмена
+            navigator.clipboard.writeText(text.trim());
+        }
+    </script>
+
+</body>
+</html>
